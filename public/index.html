@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Couple Locator | Stay Connected</title>
+<meta name="description" content="Share your live location, chat in real time, and celebrate your anniversary with your partner.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="bg-bubbles" id="bgBubbles"></div>
+
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-logo"><span class="heart-icon">💕</span></div>
+    <h1 class="auth-title">Couple Locator</h1>
+    <p class="auth-subtitle">Stay close, even when you're apart</p>
+
+    <div class="tab-switch">
+      <button id="tabLogin" class="active" onclick="switchTab('login')">Login</button>
+      <button id="tabRegister" onclick="switchTab('register')">Register</button>
+      <div class="tab-indicator" id="tabIndicator"></div>
+    </div>
+
+    <div class="error-msg" id="errorMsg"></div>
+    <div class="success-msg" id="successMsg"></div>
+
+    <!-- LOGIN FORM -->
+    <form class="form-panel active" id="loginForm" onsubmit="return false;">
+      <div class="input-group">
+        <input type="email" id="loginEmail" placeholder="Email address" required autocomplete="email">
+      </div>
+      <div class="input-group">
+        <input type="password" id="loginPassword" placeholder="Password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn-primary" id="loginBtn">
+        <span class="spinner" id="loginSpinner"></span>
+        <span id="loginBtnText">Login</span>
+      </button>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form class="form-panel" id="registerForm" onsubmit="return false;">
+      <div class="input-group">
+        <input type="text" id="registerName" placeholder="Your name" required autocomplete="name">
+      </div>
+      <div class="input-group">
+        <input type="email" id="registerEmail" placeholder="Email address" required autocomplete="email">
+      </div>
+      <div class="input-group">
+        <input type="password" id="registerPassword" placeholder="Password (min. 6 characters)" required autocomplete="new-password" minlength="6">
+      </div>
+      <button type="submit" class="btn-primary" id="registerBtn">
+        <span class="spinner" id="registerSpinner"></span>
+        <span id="registerBtnText">Create Account</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<script src="/js/bubbles.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

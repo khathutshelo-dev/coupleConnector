@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Dashboard | Couple Locator</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="bg-bubbles" id="bgBubbles"></div>
+
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="big-heart">💕</div>
+  <p>Loading your love story...</p>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="dash-wrapper">
+  <div class="topbar">
+    <div class="topbar-brand"><span class="heart-icon">💕</span> Couple Locator</div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="refreshBtn" title="Refresh">🔄</button>
+      <button class="icon-btn" id="logoutBtn" title="Logout">🚪</button>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <!-- CONNECT CARD (shown when not connected) -->
+    <div class="card connect-card hidden" id="connectCard">
+      <div class="card-title">Connect with your partner</div>
+      <p style="font-size:13px;color:var(--text-muted);">Share your invite code with your partner, or enter theirs below.</p>
+      <div class="invite-display">
+        <span class="invite-code-text" id="myInviteCode">------</span>
+        <button class="copy-btn" id="copyCodeBtn">Copy</button>
+      </div>
+      <div class="divider-or">OR ENTER THEIR CODE</div>
+      <form class="connect-form" id="connectForm" onsubmit="return false;">
+        <input type="text" id="partnerCodeInput" placeholder="ABC123" maxlength="6">
+        <button type="submit" id="connectBtn">Connect</button>
+      </form>
+    </div>
+
+    <!-- CONNECTED CONTENT -->
+    <div id="connectedContent" class="hidden">
+
+      <!-- Partner status -->
+      <div class="card" style="margin-bottom:18px;">
+        <div class="partner-row">
+          <div class="avatar" id="partnerAvatar">
+            <span class="status-dot" id="partnerStatusDot"></span>
+          </div>
+          <div class="partner-info-text">
+            <div class="name" id="partnerName">Your Partner</div>
+            <div class="sub" id="partnerSub">Last seen just now</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map card -->
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-title">Live Location</div>
+        <div id="map"></div>
+        <div class="map-legend">
+          <span><span class="legend-dot" style="background:#ff6b9d;"></span> You</span>
+          <span><span class="legend-dot" style="background:#845ef7;"></span> Partner</span>
+        </div>
+      </div>
+
+      <!-- Anniversary card -->
+      <div class="card anniversary-display" style="margin-bottom:18px;" id="anniversaryCard">
+        <div class="card-title" style="justify-content:center;">Anniversary</div>
+        <div id="anniversarySetSection">
+          <p style="font-size:13px;color:var(--text-muted);">Set your special date together</p>
+          <div class="anniversary-set-form">
+            <input type="date" id="anniversaryInput">
+            <button id="saveAnniversaryBtn">Save</button>
+          </div>
+        </div>
+        <div id="anniversaryCountdownSection" class="hidden">
+          <div class="anniversary-countdown" id="countdownBoxes"></div>
+          <div class="anniversary-together" id="togetherText"></div>
+          <button class="btn-secondary" style="margin-top:14px;" id="editAnniversaryBtn">Edit date</button>
+        </div>
+      </div>
+
+      <!-- Chat card -->
+      <div class="card chat-card" style="margin-bottom:18px;">
+        <div class="chat-header">
+          <div class="card-title" style="margin:0;">💬 Chat</div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="empty-state" id="chatEmptyState">
+            <span class="emoji">💌</span>
+            Say hi to your partner!
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Type a sweet message..." maxlength="2000">
+          <button class="send-btn" id="sendBtn">➤</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/bubbles.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
